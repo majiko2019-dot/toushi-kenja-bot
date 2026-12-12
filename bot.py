@@ -139,8 +139,6 @@ AFFILIATE_LINKS = {
     "FXTF（ゴールデンウェイ・ジャパン）": "https://px.a8.net/svt/ejp?a8mat=4B3U75+89OTKA+48D0+6A4FM",
     "シストレセレクト365（FX自動売買）": "https://px.a8.net/svt/ejp?a8mat=4B3U75+8BH4DM+34QW+BWVTE",
     "ヒロセ通商 LION FX": "https://px.a8.net/svt/ejp?a8mat=4B3U75+79YT9M+1FOU+62MDE",
-    "マネックス証券": "https://h.accesstrade.net/sp/cc?rk=0100q1bu00ot1y",
-    "マネックス証券 FXPLUS（マネックスのFX口座）": "https://h.accesstrade.net/sp/cc?rk=0100pldr00ot1y",
     "松井証券": "https://px.a8.net/svt/ejp?a8mat=4B3U75+8TXK4Q+3XCC+6AZAQ",
     "JFX（2025年オリコン顧客満足度FX総合1位）": "https://px.a8.net/svt/ejp?a8mat=4B3U75+8EGAEI+25B2+5YZ76",
     "ALTERNA（オルタナ・三井物産グループデジタル証券）": "https://px.a8.net/svt/ejp?a8mat=4B3U75+9713FU+5PYG+5YJRM",
@@ -155,7 +153,6 @@ AFFILIATE_LINKS = {
     "Oh!Ya（不動産投資一括資料請求）": "https://af.moshimo.com/af/c/click?a_id=5580538&p_id=4996&pc_id=13383&pl_id=66149",
     "Oh!Ya（不動産投資無料相談）": "https://af.moshimo.com/af/c/click?a_id=5580537&p_id=4998&pc_id=13387&pl_id=66153",
     "リフォームガイド（マンションリノベーション）": "https://af.moshimo.com/af/c/click?a_id=5580535&p_id=5572&pc_id=15281&pl_id=71782",
-    "解体工事見積りnet（解体工事一括見積り）": "https://af.moshimo.com/af/c/click?a_id=5580530&p_id=7529&pc_id=21742&pl_id=94384",
     "LOCALGOAT（AI検索時代の店舗集客AIO×MEO×SNS）": "https://af.moshimo.com/af/c/click?a_id=5580529&p_id=7521&pc_id=21723&pl_id=94332",
     "トウシェル（無料の不動産投資相談）": "https://px.a8.net/svt/ejp?a8mat=4B3WJ8+BUAG8A+20NK+ZQV5U",
     "借地権 無料相談ドットコム": "https://px.a8.net/svt/ejp?a8mat=4B3WJ8+AVRB56+5TEW+5YRHE",
@@ -166,7 +163,6 @@ AFFILIATE_LINKS = {
     "ザイFX！投資戦略メルマガ": "https://h.accesstrade.net/sp/cc?rk=0100p78p00ot1y",
     "フジトミ証券 シストレセレクト365（FX自動売買）": "https://h.accesstrade.net/sp/cc?rk=0100ms9100ot1y",
     "DMM 株（DMM.com証券）": "https://h.accesstrade.net/sp/cc?rk=0100mkk200ot1y",
-    "mattoco+（投資信託）": "https://h.accesstrade.net/sp/cc?rk=0100pgel00ot1y",
     "TOSSY（投資サービス）": "https://h.accesstrade.net/sp/cc?rk=0100q1qf00ot1y",
     "Funds（ファンズ・貸付投資）": "https://h.accesstrade.net/sp/cc?rk=0100nc2600ot1y",
     "FXブロードネット": "https://h.accesstrade.net/sp/cc?rk=01002z1400ot1y",
@@ -716,7 +712,6 @@ _AFF_CAT_OVERRIDE = {
     # 店舗集客マーケティング／解体工事／特定属性向けのお金の相談所は、
     # FX・証券・不動産投資のいずれの読者文脈とも一致しないため。
     "LOCALGOAT（AI検索時代の店舗集客AIO×MEO×SNS）": "excluded",
-    "解体工事見積りnet（解体工事一括見積り）": "excluded",
     "NEWDOOR（ゲイのためのお金の相談所・無料面談）": "excluded",
     # 不動産だが「投資」ではなく実物の売買・工事・権利・相続まわり。
     # realestate系KWのときだけ補完として出す（既定＝FX・証券からは外す）。
