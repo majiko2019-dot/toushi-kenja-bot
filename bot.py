@@ -659,13 +659,108 @@ def generate_accent_copy(title, kw):
         return None
 
 
+# ===== アイキャッチ C案（v3・2026-12-13 代表決定）=====
+# 左に題名、右のサイト色の斜めの面に「カテゴリの絵＋要点の言葉＋くわしく見る」。
+# 絵はカテゴリごとに1つ（_EYE3_ICONS）。絵文字の字体が無い環境では絵を省く（失敗させない）。
+_EYE3_SITE = "投資の賢者"
+_EYE3_MAIN = (22, 48, 110)
+_EYE3_ACCENT = (212, 167, 44)
+_EYE3_FALLBACK = "はじめての資産運用"
+_EYE3_ICONS = {'FX口座比較': '💹', '証券口座比較': '📈', '投資ノウハウ': '💰'}
+_EYE3_DEFAULT_ICON = "💰"
+_EYE3_EMOJI_FONTS = ["/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf",
+                     "C:/Windows/Fonts/seguiemj.ttf"]
+
+
+def _eye3_category(title, kw):
+    try:
+        return (get_categories(kw) or ['投資ノウハウ'])[0]
+    except Exception:
+        return ""
+
+
+def _eye3_paste_emoji(img, ch, xy, size):
+    ch = ch.replace("\ufe0f", "")
+    for fp in _EYE3_EMOJI_FONTS:
+        if not os.path.exists(fp):
+            continue
+        try:
+            ef = ImageFont.truetype(fp, 109)
+            e = Image.new("RGBA", (320, 320), (0, 0, 0, 0))
+            ImageDraw.Draw(e).text((80, 80), ch, font=ef, embedded_color=True)
+            bb = e.getbbox()
+            if not bb:
+                continue
+            e = e.crop(bb).resize((size, size))
+            img.paste(e, xy, e)
+            return True
+        except Exception as ex:
+            print("[WARN] 絵文字の描画に失敗（絵なしで続行）:", str(ex))
+    return False
+
+
+def generate_eyecatch_v3(title, kw, accent=None):
+    W, H = 1200, 630
+    WHITE, DARK = (255, 255, 255), (20, 30, 40)
+    img = Image.new("RGB", (W, H), WHITE)
+    draw = ImageDraw.Draw(img)
+    draw.polygon([(780, 0), (W, 0), (W, H), (680, H)], fill=_EYE3_MAIN)
+    cat = _eye3_category(title, kw)
+    head = f"{cat}｜{_EYE3_SITE}" if cat else _EYE3_SITE
+    draw.text((70, 70), head, font=get_font(28), fill=_EYE3_MAIN)
+    # 題名（左・幅600・最大4行）。頭と末尾の【…】（2026年最新 など）は絵では外す
+    t = re.sub(r"^\s*【[^】]{0,20}】\s*", "", title)
+    t = re.sub(r"\s*【[^】]{0,20}】\s*$", "", t) or title
+    chosen, size = [], 44
+    for fsz in (60, 56, 52, 48, 44):
+        ls = wrap_text(draw, t, get_font(fsz), 600)
+        if len(ls) <= 4:
+            chosen, size = ls, fsz
+            break
+    if not chosen:
+        chosen = wrap_text(draw, t, get_font(44), 600)[:4]
+    ft = get_font(size)
+    for i, line in enumerate(chosen):
+        draw.text((70, 140 + i * (size + 22)), line, font=ft, fill=DARK)
+    # 右の面：絵・要点の言葉・くわしく見る
+    CX = 975
+    _eye3_paste_emoji(img, _EYE3_ICONS.get(cat, _EYE3_DEFAULT_ICON), (CX - 75, 120), 150)
+    draw = ImageDraw.Draw(img)
+    key = (accent or (lambda m: f"{m.group(1)}選" if m else None)(re.search(r"(\d+)\s*選", title))
+           or (generate_accent_copy(title, kw) if "generate_accent_copy" in globals() else None)
+           or _EYE3_FALLBACK)
+    ks = 46
+    while ks > 28 and draw.textlength(key, font=get_font(ks)) > 330:
+        ks -= 2
+    fk = get_font(ks)
+    if draw.textlength(key, font=fk) <= 330:
+        kl = [key]
+    else:
+        cut = max(key.rfind("の", 0, len(key) // 2 + 3), key.rfind("・", 0, len(key) // 2 + 3))
+        kl = [key[:cut + 1], key[cut + 1:]] if cut > 0 else wrap_text(draw, key, fk, 330)[:2]
+    y0 = 345 - (len(kl) - 1) * 30
+    for i, line in enumerate(kl):
+        draw.text((CX - draw.textlength(line, font=fk) / 2, y0 + i * (ks + 16)), line, font=fk, fill=WHITE)
+    draw.rounded_rectangle([CX - 150, 480, CX + 150, 540], radius=30, fill=_EYE3_ACCENT)
+    fbt = get_font(28)
+    draw.text((CX - draw.textlength("くわしく見る", font=fbt) / 2, 492), "くわしく見る", font=fbt, fill=WHITE)
+    print("アイキャッチv3：カテゴリ=", cat, "要点=", key)
+    buf = io.BytesIO()
+    img.save(buf, "WEBP", quality=85, method=6)
+    return buf.getvalue()
+
+
 def generate_eyecatch(title, kw):
-    """v2（新デザイン）を試し、失敗時は現行(legacy)へフォールバック。投稿は止めない。"""
+    """C案(v3)→v2→legacy の順に試す。どれかが失敗しても投稿は止めない。"""
+    try:
+        return generate_eyecatch_v3(title, kw)
+    except Exception as e:
+        print("アイキャッチv3エラー→次の版にフォールバック:", str(e))
     try:
         return generate_eyecatch_v2(title, kw)
     except Exception as e:
-        print("アイキャッチv2エラー→現行にフォールバック:", str(e))
-        return generate_eyecatch_legacy(title, kw)
+        print("アイキャッチv2エラー→legacyにフォールバック:", str(e))
+    return generate_eyecatch_legacy(title, kw)
 
 
 def upload_media_xmlrpc(server, image_bytes, filename):
