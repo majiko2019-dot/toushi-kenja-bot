@@ -901,6 +901,12 @@ def _affiliate_pool_for(cat, by_cat):
     return by_cat.get("fx", []) + by_cat.get("stock", []), []
 
 
+
+def _cta_heading_text(heading):
+    """広告の見出しに記事KWを直書きしない（12/13 方針）。辞書の「で〜」の頭の「で」を外す。
+    例：「で女性におすすめの…」→「女性におすすめの…」"""
+    return heading[1:] if heading.startswith("で") else heading
+
 def make_affiliate_html(kw):
     """記事KWに文脈一致する案件のみを抽選する。
     既定プール（default）は本サイトの主軸であるFX・証券口座のみ。不動産の実物売買/工事/権利系
@@ -922,7 +928,7 @@ def make_affiliate_html(kw):
     pick = ordered[:3]
     heading = _AFF_HEADINGS.get(cat, _AFF_HEADINGS["default"])
     html = '<div style="background:#f8f4e0;padding:20px;margin:20px 0;border-radius:8px;border-left:4px solid #d4af37;">'
-    html += f'<p style="font-weight:bold;font-size:16px;">▼ {kw}{heading}</p>'
+    html += f'<p style="font-weight:bold;font-size:16px;">▼ {_cta_heading_text(heading)}</p>'
     for name in pick:
         url = AFFILIATE_LINKS[name]
         html += f'<p>✅ <a href="{url}" target="_blank" rel="nofollow" style="color:#b8860b;font-weight:bold;">{name}{_affiliate_cta_of(name)}</a></p>'
